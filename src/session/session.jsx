@@ -2,7 +2,6 @@ import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import './session.css';
 import { notifier } from '../notifier';
-import { formatTime } from '../format';
 import { formatTime, formatDate } from '../format';
 
 export function Session() {

@@ -2,7 +2,6 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import './dashboard.css';
 import { notifier } from '../notifier';
-import { formatTime } from '../format';
 import { formatTime, formatDate } from '../format';
 
 export function Dashboard() {

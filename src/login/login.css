@@ -1,13 +1,51 @@
-.welcome-image {
-  display: block;
-  width: 100%;
-  height: 500px;
-  object-fit: cover;
-  margin-top: 1em;
+/* Picture fills the box */
+.hero {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
 }
 
-@media (max-width: 600px) {
-  .welcome-image {
-    height: 200px;
+.hero-image {
+  display: block;
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* Text sits on top, with a dark gradient behind it */
+.hero-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2em;
+  color: white;
+  background: linear-gradient(to top, rgba(20, 45, 100, 0.85), rgba(20, 45, 100, 0.35) 60%, transparent);
+}
+
+.hero-text h2 {
+  color: white;
+  font-size: 2.2em;
+}
+
+.hero-text p {
+  max-width: 700px;
+  margin-bottom: 0;
+}
+
+/* Phones: shorter picture, smaller text */
+@media (max-width: 768px) {
+  .hero-image {
+    height: 320px;
+  }
+
+  .hero-text {
+    padding: 1.25em;
+  }
+
+  .hero-text h2 {
+    font-size: 1.5em;
   }
 }

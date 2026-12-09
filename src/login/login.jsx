@@ -54,17 +54,19 @@ export function Login({ userName, onLogin, onLogout }) {
 
   return (
     <main>
-      <section>
-        <h2>Welcome to StudyBuddy</h2>
-        <p>
-          StudyBuddy is a social platform that helps BYU college students organize and
-          stay accountable for their coursework together. Professors can share access
-          with their class, letting students form study groups, schedule sessions, and
-          share resources all in one place. Instead of scattering plans across group
-          chats and email threads, students get a single hub to find study partners,
-          post materials, and stay connected — both online and in person.
-        </p>
-        <img src="https://picsum.photos/1200/400" alt="Students studying together" className="welcome-image" />
+      <section className="hero">
+        <img src="https://picsum.photos/1200/400" alt="Students studying together" className="hero-image" />
+        <div className="hero-text">
+          <h2>Welcome to StudyBuddy</h2>
+          <p>
+            StudyBuddy is a social platform that helps BYU college students organize and
+            stay accountable for their coursework together. Professors can share access
+            with their class, letting students form study groups, schedule sessions, and
+            share resources all in one place. Instead of scattering plans across group
+            chats and email threads, students get a single hub to find study partners,
+            post materials, and stay connected — both online and in person.
+          </p>
+        </div>
       </section>
 
       <section>

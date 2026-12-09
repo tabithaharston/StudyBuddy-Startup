@@ -17,8 +17,18 @@ export function Dashboard() {
         return response.json();
       })
       .then((data) => {
-        // Earliest date (and time) first
-        const byDate = (a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`);
+        // Today's date as "YYYY-MM-DD" in local time
+        const now = new Date();
+        const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+        // Upcoming first (soonest at top), then past sessions at the bottom
+        const byDate = (a, b) => {
+          const aPast = a.date < today;
+          const bPast = b.date < today;
+          if (aPast !== bPast) return aPast ? 1 : -1;
+          return `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`);
+        };
+
         setSessions([...data.mine].sort(byDate));
         setOpenSessions([...data.open].sort(byDate));
       })

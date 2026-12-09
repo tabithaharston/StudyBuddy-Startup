@@ -108,6 +108,7 @@ export function Session() {
         )}
         <h2>{error || (session ? session.course : 'Loading study session...')}</h2>
         <img
+          className="session-image"
           src="https://img.magnific.com/free-vector/watercolor-business-meeting_23-2147551752.jpg?semt=ais_hybrid&w=740&q=80"
           alt="Study group"
         />

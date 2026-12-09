@@ -40,6 +40,7 @@ export function Dashboard() {
     });
     if (response.ok) {
       setLiveUpdates((prev) => [`You created ${course}`, ...prev].slice(0, 5));
+      notifier.broadcast({ name: localStorage.getItem('userName'), action: 'created', course: course });
       loadSessions();
       setCourse('');
       setDate('');
@@ -52,6 +53,7 @@ export function Dashboard() {
     const response = await fetch(`/api/study-sessions/${session.id}/join`, { method: 'post' });
     if (response.ok) {
       setLiveUpdates((prev) => [`You joined ${session.course}`, ...prev].slice(0, 5));
+      notifier.broadcast({ name: localStorage.getItem('userName'), action: 'joined', course: session.course });
       loadSessions();
     }
   }

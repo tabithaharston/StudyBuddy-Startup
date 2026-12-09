@@ -20,9 +20,21 @@ main {
 }
 
 header {
-  border-bottom: 3px solid #2a5cbb;
-  padding: 1em 0;
-  margin-bottom: 1em;
+  background: linear-gradient(135deg, #2a5cbb, #4f7fd9);
+  color: white;
+  padding: 1.25em 1.5em;
+  margin: 0 -1em 1.5em;
+  border-radius: 0 0 16px 16px;
+}
+
+header h1,
+header p,
+header nav a {
+  color: white;
+}
+
+header nav a:hover {
+  color: #dfe8ff;
 }
 
 h1,

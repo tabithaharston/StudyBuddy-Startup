@@ -1,6 +1,7 @@
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import './session.css';
+import { notifier } from '../notifier';
 
 export function Session() {
   const [participants, setParticipants] = React.useState([]);
@@ -28,8 +29,11 @@ export function Session() {
       body: JSON.stringify({ text: newComment, time }),
     });
     if (response.ok) {
-      setComments(await response.json());
+      const updated = await response.json();
+      setComments(updated);
       setNewComment('');
+      // Tell everyone else viewing this session about the new comment
+      notifier.broadcast({ type: 'comment', sessionId: sessionId, comment: updated[updated.length - 1] });
     }
   }
 

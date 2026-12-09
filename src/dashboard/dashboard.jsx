@@ -103,6 +103,10 @@ export function Dashboard() {
     return () => notifier.removeObserver(handleMessage);
   }, []);
 
+  // Today's date as "YYYY-MM-DD" in local time, to compare with session dates
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
   return (
     <main className="dashboard">
       <section className="wide">
@@ -119,8 +123,11 @@ export function Dashboard() {
           </thead>
           <tbody>
             {sessions.map((s) => (
-              <tr key={s.id}>
-                <td><NavLink to={`/session?id=${s.id}`}>{s.course}</NavLink></td>
+              <tr key={s.id} className={s.date < today ? 'text-muted' : ''}>
+                <td>
+                  <NavLink to={`/session?id=${s.id}`}>{s.course}</NavLink>
+                  {s.date < today && <span className="badge bg-secondary ms-2">Past</span>}
+                </td>
                 <td>{formatDate(s.date)}</td>
                 <td>{formatTime(s.time)}</td>
                 <td>{s.location}</td>

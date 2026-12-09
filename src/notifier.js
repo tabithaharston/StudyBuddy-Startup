@@ -8,9 +8,13 @@ class Notifier {
 
         // When a message arrives, tell everyone who is listening
         this.socket.onmessage = async (event) => {
-            const text = typeof event.data === 'string' ? event.data : await event.data.text();
-            const msg = JSON.parse(text);
-            this.observers.forEach((observer) => observer(msg));
+            try {
+                const text = typeof event.data === 'string' ? event.data : await event.data.text();
+                const msg = JSON.parse(text);
+                this.observers.forEach((observer) => observer(msg));
+            } catch (e) {
+                console.error('Failed to parse WebSocket message', e);
+            }
         };
     }
 

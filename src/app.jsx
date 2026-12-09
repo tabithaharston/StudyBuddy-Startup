@@ -28,7 +28,7 @@ export default function App() {
           <p>By Tabitha Harston</p>
           {userName && (
             <p>
-              <span className="badge rounded-pill text-bg-success">Signed in as {userName}</span>
+              <span className="badge rounded-pill text-bg-success fs-5 px-3 py-2">✓ Signed in as {userName}</span>
             </p>
           )}
           <nav>

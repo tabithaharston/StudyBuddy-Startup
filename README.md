@@ -1,4 +1,11 @@
 # StudyBuddy
+## 🚀 WebSocket deliverable
+- [x] **Backend listens for WebSocket connection** - `service/peerProxy.js` attaches a `WebSocketServer` (from the `ws` package) to the Express server in `service/index.js`. Every 10 seconds it pings clients and removes any that don't respond.
+- [x] **Frontend makes WebSocket connection** - `src/notifier.js` opens a WebSocket to `/ws` (`ws://` in development, `wss://` in production). `vite.config.js` proxies `/ws` to the backend on port 4000 during development.
+- [x] **Data sent over WebSocket connection** - When a user creates or joins a study session on the Dashboard, the frontend broadcasts a JSON message (`{ name, action, course }`). The backend forwards it to every other connected user.
+- [x] **WebSocket data displayed in the application interface** - The Dashboard's **Live Updates** section shows these messages in real time, for example "Linc Roberts joined English 251 Essay Workshop".
+- [x] **The application is fully functional** - Replaced the simulated live updates (random names on a timer) with real WebSocket messages. No mock features remain.
+
 ## 🚀 Startup DB deliverable
 StudyBuddy now saves everything in MongoDB Atlas instead of memory, so data survives server restarts.
 - [x] **Simon DB deployed** - https://simon.studybuddy.click

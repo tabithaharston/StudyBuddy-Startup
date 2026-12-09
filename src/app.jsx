@@ -26,9 +26,14 @@ export default function App() {
         <header>
           <h1>StudyBuddy</h1>
           <p>By Tabitha Harston</p>
+          {userName && (
+            <p>
+              <span className="badge rounded-pill text-bg-success">Signed in as {userName}</span>
+            </p>
+          )}
           <nav>
             <ul>
-              <li><NavLink to="">Login</NavLink></li>
+              <li><NavLink to="">{userName ? 'Account' : 'Login'}</NavLink></li>
               {userName && <li><NavLink to="dashboard">Dashboard</NavLink></li>}
               {userName && <li><NavLink to="session">Study Session</NavLink></li>}
             </ul>

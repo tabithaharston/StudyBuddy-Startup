@@ -4,6 +4,7 @@ const bcrypt = require('bcryptjs');
 const uuid = require('uuid');
 const DB = require('./database.js');
 const { peerProxy } = require('./peerProxy.js');
+const multer = require('multer');
 
 const authCookieName = 'token';
 
@@ -150,9 +151,46 @@ apiRouter.get('/resources', verifyAuth, async (_req, res) => {
     res.send(await DB.getResources());
 });
 
-apiRouter.post('/resources', verifyAuth, async (req, res) => {
-    await DB.addResource({ name: req.body.name, uploader: req.user.name });
+// Keep uploads in memory, then save them to MongoDB.
+// Only PDF, PNG, and JPG files up to 5 MB are allowed.
+const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 5 * 1024 * 1024 },
+    fileFilter: (req, file, cb) => {
+        const allowed = ['application/pdf', 'image/png', 'image/jpeg'];
+        if (allowed.includes(file.mimetype)) cb(null, true);
+        else cb(new Error('Only PDF, PNG, or JPG files are allowed'));
+    },
+});
+
+// Upload a file to the bulletin board
+apiRouter.post('/resources', verifyAuth, (req, res, next) => {
+    upload.single('file')(req, res, (err) => {
+        if (err) {
+            const msg = err.code === 'LIMIT_FILE_SIZE' ? 'File is too large (5 MB max)' : err.message;
+            return res.status(400).send({ msg });
+        }
+        next();
+    });
+}, async (req, res) => {
+    if (!req.file) return res.status(400).send({ msg: 'Please choose a file' });
+    await DB.addResource({
+        name: req.file.originalname,
+        uploader: req.user.name,
+        mimetype: req.file.mimetype,
+        size: req.file.size,
+        data: req.file.buffer,
+    });
     res.send(await DB.getResources());
+});
+
+// Open an uploaded file in the browser
+apiRouter.get('/resources/:id/file', verifyAuth, async (req, res) => {
+    const resource = await DB.getResourceFile(req.params.id);
+    if (!resource || !resource.data) return res.status(404).send({ msg: 'File not found' });
+    res.set('Content-Type', resource.mimetype);
+    res.set('Content-Disposition', `inline; filename="${resource.name.replace(/"/g, '')}"`);
+    res.send(Buffer.from(resource.data.buffer));
 });
 
 // Helper functions:

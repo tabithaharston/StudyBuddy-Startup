@@ -58,9 +58,10 @@ export function Dashboard() {
     }
   }
 
-  /* !!Resource Management */
+  /* Bulletin Board: shared study files */
   const [resources, setResources] = React.useState([]);
-  const [fileName, setFileName] = React.useState('');
+  const [selectedFile, setSelectedFile] = React.useState(null);
+  const [uploadError, setUploadError] = React.useState('');
 
   // Load the bulletin board from my backend
   React.useEffect(() => {
@@ -69,19 +70,21 @@ export function Dashboard() {
       .then((data) => setResources(data));
   }, []);
 
-  /* Resource Upload (saves the file name to the server) */
+  // Send the actual file to the server
   async function uploadResource(e) {
     e.preventDefault();
-    const response = await fetch('/api/resources', {
-      method: 'post',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ name: fileName }),
-    });
+    setUploadError('');
+    const formData = new FormData();
+    formData.append('file', selectedFile);
+    const response = await fetch('/api/resources', { method: 'post', body: formData });
     if (response.ok) {
       setResources(await response.json());
+      setSelectedFile(null);
+      e.target.reset();
+    } else {
+      const body = await response.json();
+      setUploadError(body.msg);
     }
-    setFileName('');
-    e.target.reset();
   }
 
   /* Live Updates */
@@ -164,17 +167,30 @@ export function Dashboard() {
       {/* Bulletin Board */}
       <section>
         <h2>Bulletin Board</h2>
-        {/* Shared study resources */}
         <p>Shared materials uploaded by students:</p>
-        <ul>
-          {resources.map((r, i) => (
-            <li key={i}>{r.name} — uploaded by {r.uploader}</li>
-          ))}
-        </ul>
+        {resources.length === 0 ? (
+          <p className="text-muted">No materials shared yet.</p>
+        ) : (
+          <ul>
+            {resources.map((r, i) => (
+              <li key={i}>
+                {r._id && r.mimetype ? (
+                  <a href={`/api/resources/${r._id}/file`} target="_blank" rel="noopener noreferrer">{r.name}</a>
+                ) : (
+                  r.name
+                )}{' '}
+                <small className="text-muted">— uploaded by {r.uploader}</small>
+              </li>
+            ))}
+          </ul>
+        )}
         <form onSubmit={uploadResource}>
-          <label htmlFor="resourceFile">Upload a resource:</label>
-          <input type="file" id="resourceFile" name="resourceFile" className="form-control" onChange={(e) => setFileName(e.target.files[0] ? e.target.files[0].name : '')} />
-          <button type="submit" className="btn btn-secondary" disabled={!fileName}>Upload</button>
+          <label htmlFor="resourceFile">Upload a PDF or image (5 MB max):</label>
+          <input type="file" id="resourceFile" name="resourceFile" className="form-control"
+            accept=".pdf,.png,.jpg,.jpeg,.jfif"
+            onChange={(e) => setSelectedFile(e.target.files[0] || null)} />
+          {uploadError && <p className="text-danger">{uploadError}</p>}
+          <button type="submit" className="btn btn-secondary" disabled={!selectedFile}>Upload</button>
         </form>
       </section>
 

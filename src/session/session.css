@@ -3,3 +3,9 @@
      width: auto;
      margin: 0 0.25em 0 0.75em;
    }
+
+   section img {
+     max-width: 320px;
+     display: block;
+     margin: 0.5em 0 1em;
+   }

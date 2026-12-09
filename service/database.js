@@ -1,4 +1,4 @@
-const { MongoClient } = require('mongodb');
+const { MongoClient, ObjectId } = require('mongodb');
 const config = require('./dbConfig.json');
 
 const url = `mongodb+srv://${config.userName}:${config.password}@${config.hostname}`;
@@ -39,7 +39,13 @@ async function updateUser(user) {
 
 // Resources:
 function getResources() {
-    return resourceCollection.find().toArray();
+    // Send names only, not the file data
+    return resourceCollection.find({}, { projection: { data: 0 } }).toArray();
+}
+
+function getResourceFile(id) {
+    if (!ObjectId.isValid(id)) return null;
+    return resourceCollection.findOne({ _id: new ObjectId(id) });
 }
 
 async function addResource(resource) {

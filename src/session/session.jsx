@@ -142,7 +142,7 @@ export function Session() {
           <label htmlFor="rsvpYes">Going?</label>
           <input type="radio" id="rsvpYes" name="rsvp" checked={rsvp === 'Going'} onChange={() => setRsvp('Going')} /> Yes
           <input type="radio" id="rsvpNo" name="rsvp" checked={rsvp === 'Not going'} onChange={() => setRsvp('Not going')} /> No
-          <button type="submit" disabled={!rsvp}>Submit</button>
+          <button type="submit" className="ms-3" disabled={!rsvp}>Submit</button>
         </form>
       </section>
 

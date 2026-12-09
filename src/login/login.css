@@ -49,3 +49,10 @@
     font-size: 1.5em;
   }
 }
+
+/* Login and Create Account side by side */
+.auth-forms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1em;
+}

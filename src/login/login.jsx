@@ -1,5 +1,6 @@
 import React from 'react';
 import './login.css';
+import { NavLink } from 'react-router-dom';
 
 export function Login({ userName, onLogin, onLogout }) {
   const [email, setEmail] = React.useState('');
@@ -70,51 +71,62 @@ export function Login({ userName, onLogin, onLogout }) {
       </section>
 
       <section>
-        <h2>Login / Create Account</h2>
-        {displayError && <p className="text-danger">{displayError}</p>}
-        <form onSubmit={handleLogin}>
-          <fieldset>
-            <legend>Login</legend>
-            <label htmlFor="loginEmail">Email:</label>
-            <input type="email" id="loginEmail" name="loginEmail" placeholder="you@byu.edu" required
-              value={email} onChange={(e) => setEmail(e.target.value)} />
+        {userName ? (
+          <>
+            <h2>Welcome back, {userName}!</h2>
+            <p>Ready to study? Jump back into your sessions.</p>
+            <div className="d-flex gap-2 align-items-center">
+              <NavLink to="/dashboard" className="btn btn-primary">Go to Dashboard</NavLink>
+              <button type="button" className="btn btn-outline-secondary mt-0" onClick={onLogout}>Logout</button>
+            </div>
+          </>
+        ) : (
+          <>
+            <h2>Login / Create Account</h2>
+            {displayError && <p className="text-danger">{displayError}</p>}
+            <div className="auth-forms">
+              <form onSubmit={handleLogin}>
+                <fieldset>
+                  <legend>Login</legend>
+                  <label htmlFor="loginEmail">Email:</label>
+                  <input type="email" id="loginEmail" name="loginEmail" placeholder="you@byu.edu" required
+                    value={email} onChange={(e) => setEmail(e.target.value)} />
 
-            <label htmlFor="loginPassword">Password:</label>
-            <input type="password" id="loginPassword" name="loginPassword" required
-              value={password} onChange={(e) => setPassword(e.target.value)} />
+                  <label htmlFor="loginPassword">Password:</label>
+                  <input type="password" id="loginPassword" name="loginPassword" required
+                    value={password} onChange={(e) => setPassword(e.target.value)} />
 
-            <button type="submit">Login</button>
-          </fieldset>
-        </form>
+                  <button type="submit">Login</button>
+                </fieldset>
+              </form>
 
-        {/* Create Account */}
-        <form onSubmit={handleCreate}>
-          <fieldset>
-            <legend>Create Account</legend>
-            <label htmlFor="signupName">Full Name:</label>
-            <input type="text" id="signupName" name="signupName" placeholder="Jane Doe" required
-              value={fullName} onChange={(e) => setFullName(e.target.value)} />
+              <form onSubmit={handleCreate}>
+                <fieldset>
+                  <legend>Create Account</legend>
+                  <label htmlFor="signupName">Full Name:</label>
+                  <input type="text" id="signupName" name="signupName" placeholder="Jane Doe" required
+                    value={fullName} onChange={(e) => setFullName(e.target.value)} />
 
-            <label htmlFor="signupEmail">Email:</label>
-            <input type="email" id="signupEmail" name="signupEmail" required
-              value={signupEmail} onChange={(e) => setSignupEmail(e.target.value)} />
+                  <label htmlFor="signupEmail">Email:</label>
+                  <input type="email" id="signupEmail" name="signupEmail" required
+                    value={signupEmail} onChange={(e) => setSignupEmail(e.target.value)} />
 
-            <label htmlFor="signupPassword">Password:</label>
-            <input type="password" id="signupPassword" name="signupPassword" required
-              value={signupPassword} onChange={(e) => setSignupPassword(e.target.value)} />
+                  <label htmlFor="signupPassword">Password:</label>
+                  <input type="password" id="signupPassword" name="signupPassword" required
+                    value={signupPassword} onChange={(e) => setSignupPassword(e.target.value)} />
 
-            <label htmlFor="signupRole">I am a:</label>
-            <select id="signupRole" name="signupRole" value={role} onChange={(e) => setRole(e.target.value)}>
-              <option value="student">Student</option>
-              <option value="professor">Professor</option>
-            </select>
+                  <label htmlFor="signupRole">I am a:</label>
+                  <select id="signupRole" name="signupRole" value={role} onChange={(e) => setRole(e.target.value)}>
+                    <option value="student">Student</option>
+                    <option value="professor">Professor</option>
+                  </select>
 
-            <button type="submit">Create Account</button>
-          </fieldset>
-        </form>
-
-        {/* Displays the logged-in user's name once authentication is implemented */}
-        {userName && <button type="button" onClick={onLogout}>Logout</button>}
+                  <button type="submit">Create Account</button>
+                </fieldset>
+              </form>
+            </div>
+          </>
+        )}
       </section>
 
       <section>

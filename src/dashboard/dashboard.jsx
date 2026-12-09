@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import './dashboard.css';
+import { notifier } from '../notifier';
 
 export function Dashboard() {
   const [sessions, setSessions] = React.useState([]);
@@ -84,18 +85,13 @@ export function Dashboard() {
   /* Live Updates */
   const [liveUpdates, setLiveUpdates] = React.useState([]);
 
-  // Simulate other students joining sessions every 5 seconds.
-  // Will be replaced with WebSocket messages later.
+  // Show real activity from other users, sent over WebSocket
   React.useEffect(() => {
-    const names = ['Lincoln R.', 'Darron H.', 'Jenny C.', 'Payton M.', 'Beckham H.', 'Lettie M.', 'Oscar O.', 'Tabitha H.'];
-    const interval = setInterval(() => {
-      const courses = ['Chem 106 Lab Prep', 'Stats 221 Homework Help', 'English 251 Essay Workshop'];
-      const name = names[Math.floor(Math.random() * names.length)];
-      const course = courses[Math.floor(Math.random() * courses.length)];
-      setLiveUpdates((prev) => [`${name} joined ${course}`, ...prev].slice(0, 5));
-    }, 5000);
-
-    return () => clearInterval(interval);
+    function handleMessage(msg) {
+      setLiveUpdates((prev) => [`${msg.name} ${msg.action} ${msg.course}`, ...prev].slice(0, 5));
+    }
+    notifier.addObserver(handleMessage);
+    return () => notifier.removeObserver(handleMessage);
   }, []);
 
   return (

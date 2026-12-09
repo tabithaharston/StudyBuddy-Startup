@@ -1,5 +1,14 @@
 # StudyBuddy
+## ✨ Extras and design updates
+- [x] **File sharing** - Upload PDFs and images (5 MB max) to the Bulletin Board. Files are saved in MongoDB and open in a new tab.
+- [x] **Signed-in badge** - The header shows who is signed in.
+- [x] **Welcome-back card** - Signed-in users see a welcome card instead of the login forms.
+- [x] **Hero banner** - The welcome text sits on top of a full-width photo.
+- [x] **Session switcher** - A dropdown switches between your study sessions.
+- [x] **New look** - Gradient header, card shadows, side-by-side sections, and chat-style comments.
+
 ## 🚀 WebSocket deliverable
+- [x] **Simon WebSocket deployed** - https://simon.studybuddy.click
 - [x] **Backend listens for WebSocket connection** - `service/peerProxy.js` attaches a `WebSocketServer` (from the `ws` package) to the Express server in `service/index.js`. Every 10 seconds it pings clients and removes any that don't respond.
 - [x] **Frontend makes WebSocket connection** - `src/notifier.js` opens a WebSocket to `/ws` (`ws://` in development, `wss://` in production). `vite.config.js` proxies `/ws` to the backend on port 4000 during development.
 - [x] **Data sent over WebSocket connection** - When a user creates or joins a study session on the Dashboard, the frontend broadcasts a JSON message (`{ name, action, course }`). The backend forwards it to every other connected user.
@@ -7,6 +16,7 @@
 - [x] **The application is fully functional** - Replaced the simulated live updates (random names on a timer) with real WebSocket messages. No mock features remain.
 - [x] **Live comments** - Comments posted on a Study Session page appear instantly for everyone viewing that session.
 - [x] **Auto-reconnect** - If the WebSocket connection drops, the app reconnects after 3 seconds.
+- [x] **Deployed** - https://startup.studybuddy.click
 
 ## 🚀 Startup DB deliverable
 StudyBuddy now saves everything in MongoDB Atlas instead of memory, so data survives server restarts.

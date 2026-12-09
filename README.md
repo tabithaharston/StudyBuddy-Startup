@@ -5,6 +5,8 @@
 - [x] **Data sent over WebSocket connection** - When a user creates or joins a study session on the Dashboard, the frontend broadcasts a JSON message (`{ name, action, course }`). The backend forwards it to every other connected user.
 - [x] **WebSocket data displayed in the application interface** - The Dashboard's **Live Updates** section shows these messages in real time, for example "Linc Roberts joined English 251 Essay Workshop".
 - [x] **The application is fully functional** - Replaced the simulated live updates (random names on a timer) with real WebSocket messages. No mock features remain.
+- [x] **Live comments** - Comments posted on a Study Session page appear instantly for everyone viewing that session.
+- [x] **Auto-reconnect** - If the WebSocket connection drops, the app reconnects after 3 seconds.
 
 ## 🚀 Startup DB deliverable
 StudyBuddy now saves everything in MongoDB Atlas instead of memory, so data survives server restarts.

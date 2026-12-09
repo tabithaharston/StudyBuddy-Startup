@@ -13,7 +13,7 @@ function peerProxy(httpServer) {
         socket.on('message', (data) => {
             socketServer.clients.forEach((client) => {
                 if (client !== socket && client.readyState === WebSocket.OPEN) {
-                    client.send(data);
+                    client.send(data, (err) => { if (err) console.error('Send error', err); });
                 }
             });
         });

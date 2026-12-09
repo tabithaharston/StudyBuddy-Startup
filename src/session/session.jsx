@@ -90,28 +90,33 @@ export function Session() {
   }, [sessionId]);
 
   return (
-    <main>
-      <section>
-        {mySessions.length > 1 && (
-          <select
-            className="form-select mb-2"
-            value={sessionId || ''}
-            onChange={(e) => {
-              setSessionId(e.target.value);
-              setRsvp('');
-            }}
-          >
-            {mySessions.map((s) => (
-              <option key={s.id} value={s.id}>{s.course}</option>
-            ))}
-          </select>
-        )}
-        <h2>{error || (session ? session.course : 'Loading study session...')}</h2>
-        <img
-          className="session-image"
-          src="https://img.magnific.com/free-vector/watercolor-business-meeting_23-2147551752.jpg?semt=ais_hybrid&w=740&q=80"
-          alt="Study group"
-        />
+    <main className="session-page">
+      {/* Session details: picture beside the table */}
+      <section className="wide">
+        <div className="session-header">
+          <img
+            className="session-image"
+            src="https://img.magnific.com/free-vector/watercolor-business-meeting_23-2147551752.jpg?semt=ais_hybrid&w=740&q=80"
+            alt="Study group"
+          />
+          <div>
+            {mySessions.length > 1 && (
+              <select
+                className="form-select mb-2"
+                value={sessionId || ''}
+                onChange={(e) => {
+                  setSessionId(e.target.value);
+                  setRsvp('');
+                }}
+              >
+                {mySessions.map((s) => (
+                  <option key={s.id} value={s.id}>{s.course}</option>
+                ))}
+              </select>
+            )}
+            <h2>{error || (session ? session.course : 'Loading study session...')}</h2>
+          </div>
+        </div>
         <table className="table table-striped">
           <tbody>
             <tr>
@@ -130,6 +135,7 @@ export function Session() {
         </table>
       </section>
 
+      {/* RSVP and Participants side by side */}
       <section>
         <h2>RSVP</h2>
         <form onSubmit={submitRsvp}>
@@ -160,11 +166,18 @@ export function Session() {
         </table>
       </section>
 
-      <section>
+      {/* Comments, full width, chat style */}
+      <section className="wide">
         <h2>Comments</h2>
-        <ul className="list-unstyled">
+        <ul className="comment-list">
+          {comments.length === 0 && <li className="text-muted">No comments yet. Start the conversation!</li>}
           {comments.map((c, i) => (
-            <li key={i}><strong>{c.author}</strong> ({c.time}): {c.text}</li>
+            <li key={i} className="comment">
+              <div className="comment-meta">
+                <strong>{c.author}</strong> <span>{c.time}</span>
+              </div>
+              <div>{c.text}</div>
+            </li>
           ))}
         </ul>
         <form onSubmit={postComment}>
@@ -174,4 +187,4 @@ export function Session() {
       </section>
     </main>
   );
-}
+}  

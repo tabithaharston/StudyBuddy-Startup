@@ -1,4 +1,14 @@
 "I love web programming"
+
+## Simon WebSocket
+
+- WebSocket starts as an HTTP request that gets **upgraded** (`101 Switching Protocols`), then stays open as a **full-duplex** connection, so the server can push messages without being asked.
+- On the backend, `peerProxy.js` attaches a `WebSocketServer` to the Express server, keeps track of connections, forwards each message to the other clients, and uses **ping/pong** to drop dead connections.
+- On the frontend, `gameNotifier.js` connects, broadcasts game events (start, score) and tells React components when messages arrive.
+- `vite.config.js` needs a `/ws` proxy (`ws: true`) to forward WebSocket traffic to port 3000 during development. Production ignores it.
+- Debugging: Chrome DevTools → Network → `ws` → Messages shows every frame sent and received.
+- Testing with two users: use a normal window and an Incognito window so each one has its own login cookie.
+
 ## Startup DB
 
 - `database.js` holds all the Mongo code. `index.js` just calls `DB.getUser()` etc.

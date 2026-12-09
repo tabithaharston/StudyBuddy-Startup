@@ -151,7 +151,14 @@ apiRouter.get('/resources', verifyAuth, async (_req, res) => {
 });
 
 apiRouter.post('/resources', verifyAuth, async (req, res) => {
-    await DB.addResource({ name: req.body.name, uploader: req.user.name });
+    const { name, url } = req.body;
+
+    // Require a name and a real web link
+    if (!name || !url || !/^https?:\/\//.test(url)) {
+        return res.status(400).send({ msg: 'A name and a link starting with http:// or https:// are required' });
+    }
+
+    await DB.addResource({ name: name, url: url, uploader: req.user.name });
     res.send(await DB.getResources());
 });
 

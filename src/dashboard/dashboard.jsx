@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom';
 import './dashboard.css';
 import { notifier } from '../notifier';
 import { formatTime } from '../format';
+import { formatTime, formatDate } from '../format';
 
 export function Dashboard() {
   const [sessions, setSessions] = React.useState([]);
@@ -119,7 +120,7 @@ export function Dashboard() {
             {sessions.map((s) => (
               <tr key={s.id}>
                 <td><NavLink to={`/session?id=${s.id}`}>{s.course}</NavLink></td>
-                <td>{s.date}</td>
+                <td>{formatDate(s.date)}</td>
                 <td>{formatTime(s.time)}</td>
                 <td>{s.location}</td>
               </tr>
@@ -157,7 +158,7 @@ export function Dashboard() {
           <ul>
             {openSessions.map((s) => (
               <li key={s.id}>
-                {s.course} — {s.date}, {formatTime(s.time)}{' '}
+                {s.course} — {formatDate(s.date)}, {formatTime(s.time)}{' '}
                 <button type="button" className="btn btn-sm btn-success" onClick={() => joinSession(s)}>Join</button>
               </li>
             ))}

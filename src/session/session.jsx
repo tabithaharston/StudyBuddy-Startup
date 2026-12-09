@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import './session.css';
 import { notifier } from '../notifier';
 import { formatTime } from '../format';
+import { formatTime, formatDate } from '../format';
 
 export function Session() {
   const [participants, setParticipants] = React.useState([]);
@@ -122,7 +123,7 @@ export function Session() {
           <tbody>
             <tr>
               <th>Date</th>
-              <td>{session?.date}</td>
+              <td>{formatDate(session?.date)}</td>
             </tr>
             <tr>
               <th>Time</th>

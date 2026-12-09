@@ -43,6 +43,16 @@ export function Session() {
   const [session, setSession] = React.useState(null);
   const [error, setError] = React.useState('');
 
+
+  // All the sessions I've joined, for the dropdown
+  const [mySessions, setMySessions] = React.useState([]);
+  React.useEffect(() => {
+    fetch('/api/study-sessions')
+      .then((response) => (response.ok ? response.json() : Promise.reject()))
+      .then((data) => setMySessions(data.mine))
+      .catch(() => { });
+  }, []);
+
   // If no session was picked, show the first session I've joined
   React.useEffect(() => {
     if (sessionId) return;
@@ -82,6 +92,20 @@ export function Session() {
   return (
     <main>
       <section>
+        {mySessions.length > 1 && (
+          <select
+            className="form-select mb-2"
+            value={sessionId || ''}
+            onChange={(e) => {
+              setSessionId(e.target.value);
+              setRsvp('');
+            }}
+          >
+            {mySessions.map((s) => (
+              <option key={s.id} value={s.id}>{s.course}</option>
+            ))}
+          </select>
+        )}
         <h2>{error || (session ? session.course : 'Loading study session...')}</h2>
         <img
           src="https://img.magnific.com/free-vector/watercolor-business-meeting_23-2147551752.jpg?semt=ais_hybrid&w=740&q=80"

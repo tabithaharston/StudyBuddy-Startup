@@ -1,0 +1,34 @@
+class Notifier {
+    observers = [];
+
+    constructor() {
+        // Use ws:// on localhost and wss:// on your real https site
+        const protocol = window.location.protocol === 'http:' ? 'ws' : 'wss';
+        this.socket = new WebSocket(`${protocol}://${window.location.host}/ws`);
+
+        // When a message arrives, tell everyone who is listening
+        this.socket.onmessage = async (event) => {
+            const text = typeof event.data === 'string' ? event.data : await event.data.text();
+            const msg = JSON.parse(text);
+            this.observers.forEach((observer) => observer(msg));
+        };
+    }
+
+    // Send a message to all the other users
+    broadcast(msg) {
+        if (this.socket.readyState === WebSocket.OPEN) {
+            this.socket.send(JSON.stringify(msg));
+        }
+    }
+
+    addObserver(observer) {
+        this.observers.push(observer);
+    }
+
+    removeObserver(observer) {
+        this.observers = this.observers.filter((o) => o !== observer);
+    }
+}
+
+// One shared connection for the whole app
+export const notifier = new Notifier();

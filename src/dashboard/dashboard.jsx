@@ -58,11 +58,9 @@ export function Dashboard() {
     }
   }
 
-  /* Bulletin Board: shared study links */
+  /* !!Resource Management */
   const [resources, setResources] = React.useState([]);
-  const [resourceName, setResourceName] = React.useState('');
-  const [resourceUrl, setResourceUrl] = React.useState('');
-  const [resourceError, setResourceError] = React.useState('');
+  const [fileName, setFileName] = React.useState('');
 
   // Load the bulletin board from my backend
   React.useEffect(() => {
@@ -71,23 +69,19 @@ export function Dashboard() {
       .then((data) => setResources(data));
   }, []);
 
-  // Share a new link with everyone
-  async function shareResource(e) {
+  /* Resource Upload (saves the file name to the server) */
+  async function uploadResource(e) {
     e.preventDefault();
-    setResourceError('');
     const response = await fetch('/api/resources', {
       method: 'post',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ name: resourceName, url: resourceUrl }),
+      body: JSON.stringify({ name: fileName }),
     });
     if (response.ok) {
       setResources(await response.json());
-      setResourceName('');
-      setResourceUrl('');
-    } else {
-      const body = await response.json();
-      setResourceError(body.msg);
     }
+    setFileName('');
+    e.target.reset();
   }
 
   /* Live Updates */
@@ -170,34 +164,17 @@ export function Dashboard() {
       {/* Bulletin Board */}
       <section>
         <h2>Bulletin Board</h2>
-        <p>Helpful study links shared by students:</p>
-        {resources.length === 0 ? (
-          <p className="text-muted">No links shared yet.</p>
-        ) : (
-          <ul>
-            {resources.map((r, i) => (
-              <li key={i}>
-                {r.url ? (
-                  <a href={r.url} target="_blank" rel="noopener noreferrer">{r.name}</a>
-                ) : (
-                  r.name
-                )}{' '}
-                <small className="text-muted">— shared by {r.uploader}</small>
-              </li>
-            ))}
-          </ul>
-        )}
-        <form onSubmit={shareResource}>
-          <label htmlFor="resourceName">Title:</label>
-          <input type="text" id="resourceName" className="form-control" placeholder="e.g. Stats 221 practice exam" required
-            value={resourceName} onChange={(e) => setResourceName(e.target.value)} />
-
-          <label htmlFor="resourceUrl">Link:</label>
-          <input type="url" id="resourceUrl" className="form-control" placeholder="https://..." required
-            value={resourceUrl} onChange={(e) => setResourceUrl(e.target.value)} />
-
-          {resourceError && <p className="text-danger">{resourceError}</p>}
-          <button type="submit" className="btn btn-secondary" disabled={!resourceName || !resourceUrl}>Share Link</button>
+        {/* Shared study resources */}
+        <p>Shared materials uploaded by students:</p>
+        <ul>
+          {resources.map((r, i) => (
+            <li key={i}>{r.name} — uploaded by {r.uploader}</li>
+          ))}
+        </ul>
+        <form onSubmit={uploadResource}>
+          <label htmlFor="resourceFile">Upload a resource:</label>
+          <input type="file" id="resourceFile" name="resourceFile" className="form-control" onChange={(e) => setFileName(e.target.files[0] ? e.target.files[0].name : '')} />
+          <button type="submit" className="btn btn-secondary" disabled={!fileName}>Upload</button>
         </form>
       </section>
 

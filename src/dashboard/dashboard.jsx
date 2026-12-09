@@ -90,6 +90,7 @@ export function Dashboard() {
   // Show real activity from other users, sent over WebSocket
   React.useEffect(() => {
     function handleMessage(msg) {
+      if (msg.type === 'comment') return;
       setLiveUpdates((prev) => [`${msg.name} ${msg.action} ${msg.course}`, ...prev].slice(0, 5));
     }
     notifier.addObserver(handleMessage);
@@ -146,7 +147,6 @@ export function Dashboard() {
       {/* Available study sessions to JOIN */}
       <section>
         <h2>Join a Study Session</h2>
-        {/* Database data placeholder: all open sessions available to join */}
         {openSessions.length === 0 ? (
           <p>You've joined every open session!</p>
         ) : (

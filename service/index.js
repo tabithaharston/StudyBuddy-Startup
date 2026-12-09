@@ -3,6 +3,7 @@ const cookieParser = require('cookie-parser');
 const bcrypt = require('bcryptjs');
 const uuid = require('uuid');
 const DB = require('./database.js');
+const { peerProxy } = require('./peerProxy.js');
 
 const authCookieName = 'token';
 
@@ -190,9 +191,11 @@ function summary(s) {
     return { id: s.id, course: s.course, date: s.date, time: s.time, location: s.location };
 }
 
-app.listen(port, () => {
+const httpService = app.listen(port, () => {
     console.log(`Listening on port ${port}`);
 });
+
+peerProxy(httpService);
 
 // Unknown paths get index.html so React Router can handle them
 app.use((_req, res) => {

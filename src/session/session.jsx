@@ -68,6 +68,17 @@ export function Session() {
       .catch(() => setError('Could not load this study session.'));
   }, [sessionId]);
 
+  // Show new comments from other users in real time
+  React.useEffect(() => {
+    function handleMessage(msg) {
+      if (msg.type === 'comment' && String(msg.sessionId) === String(sessionId)) {
+        setComments((prev) => [...prev, msg.comment]);
+      }
+    }
+    notifier.addObserver(handleMessage);
+    return () => notifier.removeObserver(handleMessage);
+  }, [sessionId]);
+
   return (
     <main>
       <section>
@@ -126,7 +137,6 @@ export function Session() {
 
       <section>
         <h2>Comments</h2>
-        {/* WebSocket placeholder: new comments will appear in real time */}
         <ul className="list-unstyled">
           {comments.map((c, i) => (
             <li key={i}><strong>{c.author}</strong> ({c.time}): {c.text}</li>

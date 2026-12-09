@@ -81,6 +81,7 @@ module.exports = {
     addUser,
     updateUser,
     getResources,
+    getResourceFile,
     addResource,
     getAllSessions,
     getSession,

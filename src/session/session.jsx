@@ -50,7 +50,7 @@ export function Session() {
   React.useEffect(() => {
     fetch('/api/study-sessions')
       .then((response) => (response.ok ? response.json() : Promise.reject()))
-      .then((data) => setMySessions(data.mine))
+      .then((data) => setMySessions([...data.mine].sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`))))
       .catch(() => { });
   }, []);
 

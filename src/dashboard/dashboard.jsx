@@ -17,8 +17,10 @@ export function Dashboard() {
         return response.json();
       })
       .then((data) => {
-        setSessions(data.mine);
-        setOpenSessions(data.open);
+        // Earliest date (and time) first
+        const byDate = (a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`);
+        setSessions([...data.mine].sort(byDate));
+        setOpenSessions([...data.open].sort(byDate));
       })
       .catch((err) => setError(err.message));
   }

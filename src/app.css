@@ -136,8 +136,20 @@ textarea {
 
 button {
   margin-top: 0.75em;
-  padding: 0.5em 1em;
+  padding: 0.5em 1.2em;
   cursor: pointer;
+  border-radius: 8px;
+}
+
+button:not(.btn) {
+  background-color: #2a5cbb;
+  color: white;
+  border: none;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 button:hover {

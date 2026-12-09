@@ -1,7 +1,32 @@
-"I love web programming"
+***"I love web programming"***
+
+## Startup WebSocket
+
+### How WebSocket works
+- Starts as an HTTP request
+- Server "upgrades" it to WebSocket
+- Connection stays open
+- Both sides can send anytime
+
+### Backend
+- `peerProxy.js` creates the WebSocket server
+- It shares the same port as Express
+- Messages get forwarded to all other users
+- Ping/pong every 10 sec removes dead connections
+
+### Frontend
+- `notifier.js` opens the connection to `/ws`
+- `broadcast()` sends a message
+- `addObserver()` listens for messages
+- Dashboard shows them in Live Updates
+
+### Tips
+- Add a `/ws` proxy in `vite.config.js`
+- Test with a normal + Incognito window
+- DevTools → Network → ws → Messages
+- Deploy with `-h simon.studybuddy.click`
 
 ## Simon WebSocket
-
 - WebSocket starts as an HTTP request that gets **upgraded** (`101 Switching Protocols`), then stays open as a **full-duplex** connection, so the server can push messages without being asked.
 - On the backend, `peerProxy.js` attaches a `WebSocketServer` to the Express server, keeps track of connections, forwards each message to the other clients, and uses **ping/pong** to drop dead connections.
 - On the frontend, `gameNotifier.js` connects, broadcasts game events (start, score) and tells React components when messages arrive.
